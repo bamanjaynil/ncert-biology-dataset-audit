@@ -9,3 +9,14 @@ python audit.py --dataset ../NCERT_RAG_DATA --manifest ../RAGUnderPressure/data/
 ```
 
 To exercise the missing-files check, point `--dataset` to an empty directory. Keep the two metadata arguments the same. The script prints each missing filename and exits with status 1. The audit reads files and prints counts, identifiers and discrepancies.
+
+## Task 03 passage cleaner (`task03_clean.py`)
+
+Run the baseline extractor from the `RAGUnderPressure` directory, then run `task03_clean.py` and validate both JSONL files:
+
+```text
+python scripts/extract_pages.py --dataset-root ../NCERT_RAG_DATA --output generated/task03-baseline.jsonl
+python ../ncert-biology-dataset-audit/task03_clean.py --input generated/task03-baseline.jsonl --output generated/task03-improved.jsonl
+python scripts/validate_retrieval.py --passages generated/task03-baseline.jsonl
+python scripts/validate_retrieval.py --passages generated/task03-improved.jsonl
+```
